@@ -1,0 +1,24 @@
+black==24.10.0
+eda_toolkit==0.0.30
+-e .
+equiboots
+loguru==0.7.3
+matplotlib
+mlflow==2.19.0
+model_metrics==0.0.7a1
+model_tuner==0.0.34b10
+nbstripout==0.8.2
+numpy
+pandas
+pyarrow
+python-dotenv==1.0.1
+pytest==8.3.4
+pytest-cov==6.0.0
+requests
+scikit-learn
+scipy
+setuptools==84.2.1
+shap>=0.51,<0.54
+tqdm
+typer==0.15.1
+xgboost
