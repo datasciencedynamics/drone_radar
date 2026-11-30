@@ -1,12 +1,18 @@
-<p align="center">
-  <img src="assets/drone_radar_logo.svg" alt="drone_radar logo" width="280">
+<p align="left">
+  <img src="https://raw.githubusercontent.com/datasciencedynamics/datasciencedynamics.github.io/refs/heads/main/data_science_dynamics_logo.svg" alt="Data Science Dynamics" width="250"/>
 </p>
 
-# drone_radar
-
-**Auditing shortcut learning in an open radar dataset for drone-versus-bird classification.**
-
-Public radar datasets are increasingly used to benchmark drone vs. bird classifiers, but reported accuracies can reflect dataset artifacts rather than target physics. This repository audits those artifacts on the open KTH/Saab 77 GHz FMCW radar dataset and evaluates micro-Doppler features that hold up once the shortcuts are removed.
+<table border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td valign="middle">
+      <h1>Auditing Shortcut Learning in Radar Drone-versus-Bird Classification</h1>
+      <p>Public radar datasets are increasingly used to benchmark drone vs. bird classifiers, but reported accuracies can reflect dataset artifacts rather than target physics. This project audits those artifacts on the open KTH/Saab 77 GHz FMCW radar dataset, showing how hovering and range act as shortcuts, and evaluates micro-Doppler features that hold up once the shortcuts are removed.</p>
+    </td>
+    <td valign="middle" width="300" align="center">
+      <img src="assets/drone_radar_logo.svg" alt="drone_radar" width="300"/>
+    </td>
+  </tr>
+</table>
 
 ## Key findings
 
