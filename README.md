@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/drone_radar_logo.svg" alt="drone_radar logo" width="280">
+</p>
+
 # drone_radar
 
 **Auditing shortcut learning in an open radar dataset for drone-versus-bird classification.**

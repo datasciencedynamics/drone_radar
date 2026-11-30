@@ -1,0 +1,201 @@
+<svg width="100%" viewBox="0 0 400 400" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>drone_radar - Drone vs. Bird Classification</title>
+  <desc>Circular radar logo with a rotating sweep, a hovering quadcopter with spinning rotors, a bird flapping across the scope, and a micro-Doppler spectrum with rotor sidebands beneath</desc>
+  <defs>
+    <radialGradient id="dr-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1D9E75" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#1D9E75" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dr-sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1D9E75" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5DCAA5" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="dr-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9FE1CB" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#5DCAA5" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="dr-pool">
+      <stop offset="0%" stop-color="#9FE1CB" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#5DCAA5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dr-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <clipPath id="dr-disc"><circle cx="200" cy="200" r="130"/></clipPath>
+    <path id="dr-top" d="M 200,200 m -134,0 a 134,134 0 1,1 268,0"/>
+    <path id="dr-bot" d="M 200,200 m -142.9,0 a 142.9,142.9 0 0,0 285.8,0"/>
+
+    <style>
+      /* rotating radar sweep */
+      @keyframes dr-spin { to { transform: rotate(360deg); } }
+      /* drone: gentle hover drift (x = 30 sin t, y = 5 sin 2t) */
+      @keyframes dr-hover {
+        0%    { transform: translate(0px, 0px); }
+        12.5% { transform: translate(21px, 5px); }
+        25%   { transform: translate(30px, 0px); }
+        37.5% { transform: translate(21px, -5px); }
+        50%   { transform: translate(0px, 0px); }
+        62.5% { transform: translate(-21px, 5px); }
+        75%   { transform: translate(-30px, 0px); }
+        87.5% { transform: translate(-21px, -5px); }
+        100%  { transform: translate(0px, 0px); }
+      }
+      @keyframes dr-tilt {
+        0%, 50%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(3deg); }
+        75% { transform: rotate(-3deg); }
+      }
+      /* rotor blur: blades flicker as they spin */
+      @keyframes dr-rotor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.35); } }
+      /* bird: crosses the scope while flapping */
+      @keyframes dr-fly {
+        0%   { transform: translate(-30px, 10px); opacity: 0; }
+        10%  { opacity: 1; }
+        90%  { opacity: 1; }
+        100% { transform: translate(70px, -25px); opacity: 0; }
+      }
+      @keyframes dr-flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.6); } }
+      @keyframes dr-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes dr-grow { from { transform: scaleY(0); } }
+      @keyframes dr-shimmer { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.7); } }
+      @keyframes dr-ping { 0% { r: 2; opacity: 0.9; } 100% { r: 14; opacity: 0; } }
+
+      .dr-sweep  { transform-box: view-box; transform-origin: 200px 200px;
+                   animation: dr-spin 6s linear infinite; }
+      .dr-hover  { animation: dr-hover 8s linear infinite; }
+      .dr-tilt   { transform-box: view-box; transform-origin: 200px 250px;
+                   animation: dr-tilt 8s ease-in-out infinite; }
+      .dr-rotor  { transform-box: fill-box; transform-origin: center;
+                   animation: dr-rotor 0.18s linear infinite; }
+      .dr-fly    { animation: dr-fly 9s linear infinite; }
+      .dr-flap   { transform-box: fill-box; transform-origin: center;
+                   animation: dr-flap 0.5s ease-in-out infinite; }
+      .dr-lamp   { animation: dr-blink 1.2s ease-in-out infinite; }
+      .dr-bar    { transform-box: fill-box; transform-origin: bottom;
+                   animation: dr-grow 1s cubic-bezier(.2,.9,.2,1) backwards,
+                              dr-shimmer 2.4s ease-in-out 1s infinite; }
+      .dr-ping   { animation: dr-ping 2s ease-out infinite; }
+      .dr-beam   { animation: dr-blink 2.6s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dr-sweep, .dr-hover, .dr-tilt, .dr-rotor, .dr-fly, .dr-flap,
+        .dr-lamp, .dr-bar, .dr-ping, .dr-beam { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- glow + rings -->
+  <circle cx="200" cy="200" r="155" fill="url(#dr-glow)"/>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#1D9E75" stroke-width="1" opacity="0.4"/>
+  <circle cx="200" cy="200" r="158" fill="none" stroke="#1D9E75" stroke-width="2" opacity="0.7"/>
+  <circle cx="200" cy="200" r="152" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="200" cy="200" r="130" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="200" cy="200" r="100" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.4"/>
+  <circle cx="200" cy="200" r="70"  fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.45"/>
+  <circle cx="200" cy="200" r="40"  fill="none" stroke="#1D9E75" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- crosshairs -->
+  <line x1="70"  y1="200" x2="330" y2="200" stroke="#1D9E75" stroke-width="0.5" opacity="0.3"/>
+  <line x1="200" y1="70"  x2="200" y2="330" stroke="#1D9E75" stroke-width="0.5" opacity="0.3"/>
+  <line x1="108" y1="108" x2="292" y2="292" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>
+  <line x1="292" y1="108" x2="108" y2="292" stroke="#1D9E75" stroke-width="0.5" opacity="0.18"/>
+
+  <!-- rotating sweep, clipped to the scope -->
+  <g clip-path="url(#dr-disc)">
+    <g class="dr-sweep">
+      <path d="M200,200 L330,200 A130,130 0 0,0 292,108 Z" fill="url(#dr-sweep)"/>
+      <line x1="200" y1="200" x2="330" y2="200" stroke="#5DCAA5" stroke-width="1.2" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- tick marks -->
+  <g stroke="#1D9E75" stroke-width="1.2" opacity="0.6">
+    <line x1="200" y1="32"  x2="200" y2="44"/>
+    <line x1="200" y1="356" x2="200" y2="368"/>
+    <line x1="32"  y1="200" x2="44"  y2="200"/>
+    <line x1="356" y1="200" x2="368" y2="200"/>
+  </g>
+
+  <!-- scope blips -->
+  <circle cx="130" cy="150" r="1.8" fill="#9FE1CB" opacity="0.5"/>
+  <circle cx="276" cy="232" r="2"   fill="#5DCAA5" opacity="0.5"/>
+  <circle cx="122" cy="262" r="2.5" fill="#5DCAA5" opacity="0.55"/>
+
+  <!-- bird: crosses the upper right of the scope, flapping, with a radar ping -->
+  <g clip-path="url(#dr-disc)">
+    <g class="dr-fly">
+      <circle class="dr-ping" cx="262" cy="130" r="2" fill="none" stroke="#9FE1CB" stroke-width="1"/>
+      <g class="dr-flap">
+        <path d="M250,132 Q256,124 262,131 Q268,124 274,132" fill="none" stroke="#9FE1CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- micro-Doppler spectrum: body line at center, rotor sidebands either side -->
+  <g>
+    <rect class="dr-bar" style="animation-delay:0.00s,1.00s" x="140" y="304" width="10" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.08s,1.08s" x="158" y="288" width="10" height="26" rx="2" fill="#1D9E75"/>
+    <rect class="dr-bar" style="animation-delay:0.16s,1.16s" x="176" y="306" width="10" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.24s,1.24s" x="194" y="268" width="12" height="46" rx="2" fill="#0F6E56"/>
+    <rect class="dr-bar" style="animation-delay:0.32s,1.32s" x="214" y="306" width="10" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.40s,1.40s" x="232" y="288" width="10" height="26" rx="2" fill="#1D9E75"/>
+    <rect class="dr-bar" style="animation-delay:0.48s,1.48s" x="250" y="304" width="10" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <line x1="134" y1="317" x2="266" y2="317" stroke="#1D9E75" stroke-width="1.2" opacity="0.65"/>
+  </g>
+
+  <!-- radar return beam under the drone, clipped to the scope -->
+  <g clip-path="url(#dr-disc)">
+    <g class="dr-hover">
+      <g class="dr-tilt">
+        <g class="dr-beam" filter="url(#dr-soft)">
+          <path d="M190,258 L210,258 L236,318 L164,318 Z" fill="url(#dr-beam)"/>
+          <ellipse cx="200" cy="316" rx="38" ry="7" fill="url(#dr-pool)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- quadcopter: hovers with spinning rotors -->
+  <g class="dr-hover">
+    <g class="dr-tilt">
+      <!-- arms -->
+      <line x1="200" y1="246" x2="160" y2="236" stroke="#5DCAA5" stroke-width="3" stroke-linecap="round"/>
+      <line x1="200" y1="246" x2="240" y2="236" stroke="#5DCAA5" stroke-width="3" stroke-linecap="round"/>
+      <!-- motor posts -->
+      <rect x="157" y="230" width="6" height="8" rx="1.5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="0.8"/>
+      <rect x="237" y="230" width="6" height="8" rx="1.5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="0.8"/>
+      <!-- rotor blur discs -->
+      <ellipse cx="160" cy="229" rx="20" ry="3" fill="#9FE1CB" opacity="0.25"/>
+      <ellipse cx="240" cy="229" rx="20" ry="3" fill="#9FE1CB" opacity="0.25"/>
+      <!-- spinning blades -->
+      <rect class="dr-rotor" x="142" y="227.5" width="36" height="3" rx="1.5" fill="#9FE1CB"/>
+      <rect class="dr-rotor" style="animation-delay:0.09s" x="222" y="227.5" width="36" height="3" rx="1.5" fill="#9FE1CB"/>
+      <!-- body -->
+      <rect x="182" y="240" width="36" height="14" rx="5" fill="#0F6E56" stroke="#5DCAA5" stroke-width="1"/>
+      <rect x="190" y="236" width="20" height="6" rx="2.5" fill="#085041" stroke="#5DCAA5" stroke-width="0.8"/>
+      <!-- camera gimbal -->
+      <circle cx="200" cy="257" r="3.5" fill="#085041" stroke="#5DCAA5" stroke-width="0.8"/>
+      <!-- landing legs -->
+      <path d="M186,254 L180,262 M214,254 L220,262" stroke="#5DCAA5" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="175" y1="262" x2="186" y2="262" stroke="#5DCAA5" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="214" y1="262" x2="225" y2="262" stroke="#5DCAA5" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- nav lights -->
+      <circle class="dr-lamp" cx="186" cy="247" r="2" fill="#9FE1CB"/>
+      <circle class="dr-lamp" style="animation-delay:0.6s" cx="214" cy="247" r="2" fill="#9FE1CB"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <text x="200" y="184" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="44" font-weight="700" fill="#1D9E75" letter-spacing="5">DRONE</text>
+  <text x="203" y="208" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="15" font-weight="700" fill="#5DCAA5" letter-spacing="10">RADAR</text>
+
+  <!-- arc text -->
+  <text font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1D9E75" letter-spacing="3.5">
+    <textPath href="#dr-top" xlink:href="#dr-top" startOffset="50%" text-anchor="middle">DRONE VS. BIRD CLASSIFICATION</textPath>
+  </text>
+  <text font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1D9E75" letter-spacing="2.2">
+    <textPath href="#dr-bot" xlink:href="#dr-bot" startOffset="50%" text-anchor="middle">77 GHZ MICRO-DOPPLER · SHORTCUT AUDIT</textPath>
+  </text>
+</svg>
