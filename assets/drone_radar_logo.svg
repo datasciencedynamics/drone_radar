@@ -133,14 +133,14 @@
 
   <!-- micro-Doppler spectrum: body line at center, rotor sidebands either side -->
   <g>
-    <rect class="dr-bar" style="animation-delay:0.00s,1.00s" x="140" y="304" width="10" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
-    <rect class="dr-bar" style="animation-delay:0.08s,1.08s" x="158" y="288" width="10" height="26" rx="2" fill="#1D9E75"/>
-    <rect class="dr-bar" style="animation-delay:0.16s,1.16s" x="176" y="306" width="10" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.00s,1.00s" x="152" y="304" width="9" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.08s,1.08s" x="167" y="288" width="9" height="26" rx="2" fill="#1D9E75"/>
+    <rect class="dr-bar" style="animation-delay:0.16s,1.16s" x="182" y="306" width="9" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
     <rect class="dr-bar" style="animation-delay:0.24s,1.24s" x="194" y="268" width="12" height="46" rx="2" fill="#0F6E56"/>
-    <rect class="dr-bar" style="animation-delay:0.32s,1.32s" x="214" y="306" width="10" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
-    <rect class="dr-bar" style="animation-delay:0.40s,1.40s" x="232" y="288" width="10" height="26" rx="2" fill="#1D9E75"/>
-    <rect class="dr-bar" style="animation-delay:0.48s,1.48s" x="250" y="304" width="10" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
-    <line x1="134" y1="317" x2="266" y2="317" stroke="#1D9E75" stroke-width="1.2" opacity="0.65"/>
+    <rect class="dr-bar" style="animation-delay:0.32s,1.32s" x="209" y="306" width="9" height="8"  rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <rect class="dr-bar" style="animation-delay:0.40s,1.40s" x="224" y="288" width="9" height="26" rx="2" fill="#1D9E75"/>
+    <rect class="dr-bar" style="animation-delay:0.48s,1.48s" x="239" y="304" width="9" height="10" rx="2" fill="#5DCAA5" opacity="0.7"/>
+    <line x1="148" y1="317" x2="252" y2="317" stroke="#1D9E75" stroke-width="1.2" opacity="0.65"/>
   </g>
 
   <!-- radar return beam under the drone, clipped to the scope -->
